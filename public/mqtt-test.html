@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>MQTT Connection Test</title>
+  <script src="https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js"></script>
+</head>
+<body>
+  <h2>MQTT Connection Test</h2>
+  <pre id="log" style="background:#111;color:#0f0;padding:16px;font-size:14px;min-height:400px;overflow:auto;"></pre>
+  <script>
+    const log = document.getElementById('log');
+    function addLog(msg) {
+      const time = new Date().toLocaleTimeString();
+      log.textContent += `[${time}] ${msg}\n`;
+      log.scrollTop = log.scrollHeight;
+      console.log(msg);
+    }
+
+    const url = 'wss://ja33af32.ala.cn-hangzhou.emqxsl.cn:8084/mqtt';
+    const options = {
+      clientId: 'ros2_robot_002',
+      username: 'app_user',
+      password: 'rgznydsjxy',
+      clean: true,
+      connectTimeout: 10000,
+      reconnectPeriod: 0,  // disable auto reconnect for testing
+      protocolVersion: 4
+    };
+
+    addLog('Connecting to: ' + url);
+    addLog('ClientId: ' + options.clientId);
+    addLog('Username: ' + options.username);
+    addLog('---');
+
+    try {
+      const client = mqtt.connect(url, options);
+
+      client.on('connect', function() {
+        addLog('SUCCESS: Connected to MQTT broker!');
+        client.subscribe('robot/ROBOT_001/cmd/move', {qos: 1}, function(err) {
+          if (err) addLog('Subscribe error: ' + err);
+          else addLog('Subscribed to robot/ROBOT_001/cmd/move');
+        });
+        // Test publish
+        const testMsg = JSON.stringify({cmdType: 'move', action: 'stop', speed: 0});
+        client.publish('robot/ROBOT_001/cmd/move', testMsg, {qos: 1});
+        addLog('Published test message: ' + testMsg);
+      });
+
+      client.on('error', function(err) {
+        addLog('ERROR: ' + err.message);
+        addLog('Error details: ' + JSON.stringify(err));
+      });
+
+      client.on('close', function() {
+        addLog('Connection closed');
+      });
+
+      client.on('reconnect', function() {
+        addLog('Reconnecting...');
+      });
+
+      client.on('offline', function() {
+        addLog('Client offline');
+      });
+
+      client.on('message', function(topic, message) {
+        addLog('Received [' + topic + ']: ' + message.toString());
+      });
+
+    } catch(e) {
+      addLog('Exception: ' + e.message);
+    }
+  </script>
+</body>
+</html>

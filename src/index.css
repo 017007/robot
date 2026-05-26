@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* === 日间模式 默认主题 === */
+    --background: 200 20% 98%;
+    --foreground: 210 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 25% 12%;
+
+    --primary: 174 62% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 18% 94%;
+    --secondary-foreground: 210 25% 25%;
+
+    --muted: 200 15% 93%;
+    --muted-foreground: 210 12% 50%;
+
+    --accent: 174 45% 92%;
+    --accent-foreground: 174 62% 30%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 60% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 210 80% 56%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 200 18% 90%;
+    --input: 200 18% 90%;
+    --ring: 174 62% 42%;
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(174 62% 42%), hsl(190 70% 50%));
+    --gradient-warm: linear-gradient(135deg, hsl(174 62% 42%), hsl(152 60% 42%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(200 20% 97%));
+    --gradient-hero: linear-gradient(160deg, hsl(174 62% 42% / 0.08), hsl(200 20% 98%), hsl(152 60% 42% / 0.05));
+
+    --shadow-card: 0 2px 12px hsl(210 25% 12% / 0.06);
+    --shadow-card-hover: 0 8px 24px hsl(210 25% 12% / 0.1);
+    --shadow-elevated: 0 12px 40px hsl(210 25% 12% / 0.12);
+    --shadow-primary: 0 4px 16px hsl(174 62% 42% / 0.25);
+    --shadow-glow: 0 0 30px hsl(174 62% 42% / 0.2);
+
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* ========== 夜间模式 覆盖 Shadcn 变量 ========== */
+  .theme-dark {
+    --background: 240 10% 4%;
+    --foreground: 240 10% 90%;
+
+    --card: 240 10% 8%;
+    --card-foreground: 240 10% 90%;
+
+    --popover: 240 10% 8%;
+    --popover-foreground: 240 10% 90%;
+
+    --primary: 174 62% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 10% 12%;
+    --secondary-foreground: 240 10% 80%;
+
+    --muted: 240 10% 12%;
+    --muted-foreground: 240 10% 60%;
+
+    --accent: 174 45% 20%;
+    --accent-foreground: 174 62% 70%;
+
+    --border: 240 10% 15%;
+    --input: 240 10% 15%;
+    --ring: 174 62% 42%;
+  }
+
+  /* ========== 护眼模式 覆盖 Shadcn 变量 ========== */
+  .theme-eyecare {
+    --background: 45 70% 92%;
+    --foreground: 30 20% 20%;
+
+    --card: 45 60% 96%;
+    --card-foreground: 30 20% 20%;
+
+    --popover: 45 60% 96%;
+    --popover-foreground: 30 20% 20%;
+
+    --primary: 174 62% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 50% 88%;
+    --secondary-foreground: 30 20% 25%;
+
+    --muted: 45 40% 85%;
+    --muted-foreground: 30 15% 45%;
+
+    --accent: 45 50% 85%;
+    --accent-foreground: 30 20% 25%;
+
+    --border: 45 40% 80%;
+    --input: 45 40% 80%;
+    --ring: 174 62% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer utilities {
+  .card-shadow {
+    box-shadow: var(--shadow-card);
+  }
+  .card-shadow-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+  .shadow-primary-glow {
+    box-shadow: var(--shadow-primary);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .transition-base {
+    transition: var(--transition-base);
+  }
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  .transition-spring {
+    transition: var(--transition-spring);
+  }
+
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+  }
+  .safe-top {
+    padding-top: max(env(safe-area-inset-top), 0.75rem);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .touch-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
